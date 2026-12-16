@@ -1,5 +1,6 @@
 
 import "./globals.css";
+import Link from "next/link";
 
 export const metadata = {
   title: "Products Store",
@@ -12,18 +13,33 @@ export default function RootLayout({ children }) {
       <body className="min-h-screen flex flex-col bg-gray-50">
 
         {/* Header */}
-        <header className="bg-blue-600 text-white px-6 py-5 shadow-md">
-          <div className="max-w-6xl mx-auto">
-            <h1 className="text-2xl font-bold">
+        <header className="bg-blue-600 text-white shadow-md">
+          <div className="max-w-6xl mx-auto px-6 py-5 flex flex-col sm:flex-row justify-between items-center gap-4">
+
+            <Link href="/" className="text-2xl font-bold">
               Products Store
-            </h1>
-            <p className="text-sm text-blue-100 mt-1">
-              Your favorite shopping destination
-            </p>
+            </Link>
+
+            <nav className="flex items-center gap-6">
+              <Link
+                href="/"
+                className="hover:text-blue-200 transition"
+              >
+                Home
+              </Link>
+
+              <Link
+                href="/products"
+                className="hover:text-blue-200 transition"
+              >
+                Products
+              </Link>
+            </nav>
+
           </div>
         </header>
 
-        {/* Main Content */}
+        {/* Page Content */}
         <main className="flex-1">
           {children}
         </main>
