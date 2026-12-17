@@ -1,6 +1,7 @@
 
 import "./globals.css";
 import Link from "next/link";
+import Image from "next/image";
 
 export const metadata = {
   title: "Products Store",
@@ -14,12 +15,21 @@ export default function RootLayout({ children }) {
 
         {/* Header */}
         <header className="bg-blue-600 text-white shadow-md">
-          <div className="max-w-6xl mx-auto px-6 py-5 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <div className="max-w-6xl mx-auto px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
 
-            <Link href="/" className="text-2xl font-bold">
-              Products Store
-            </Link>
+            {/* Logo and Site Title */}
+           <Link href="/" className="flex items-center">
+  <Image
+    src="/images/logo.png"
+    alt="Chinmay Store"
+    width={280}
+    height={90}
+    priority
+    className="h-16 w-auto object-contain"
+  />
+</Link>
 
+            {/* Navigation */}
             <nav className="flex items-center gap-6">
               <Link
                 href="/"
