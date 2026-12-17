@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 
 export default async function ProductDetailsPage({ params }) {
@@ -7,12 +6,9 @@ export default async function ProductDetailsPage({ params }) {
   let product = null;
 
   try {
-    const response = await fetch(
-      `https://dummyjson.com/products/${id}`,
-      {
-        next: { revalidate: 60 },
-      }
-    );
+    const response = await fetch(`https://dummyjson.com/products/${id}`, {
+      next: { revalidate: 60 },
+    });
 
     if (!response.ok) {
       throw new Error("Product not found");
@@ -27,9 +23,7 @@ export default async function ProductDetailsPage({ params }) {
     return (
       <main className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
         <div className="bg-white p-8 rounded-xl shadow-md text-center">
-          <h1 className="text-2xl font-bold text-red-600">
-            Product Not Found
-          </h1>
+          <h1 className="text-2xl font-bold text-red-600">Product Not Found</h1>
 
           <Link
             href="/products"
@@ -45,7 +39,6 @@ export default async function ProductDetailsPage({ params }) {
   return (
     <main className="min-h-screen bg-gray-100 px-6 py-12">
       <div className="max-w-4xl mx-auto">
-
         <Link
           href="/products"
           className="text-blue-600 hover:underline font-medium"
@@ -54,14 +47,20 @@ export default async function ProductDetailsPage({ params }) {
         </Link>
 
         <div className="bg-white rounded-xl shadow-md border border-gray-200 p-6 md:p-10 mt-6">
-
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-
-            <div className="flex items-center justify-center">
+            {/* <div className="flex items-center justify-center">
               <img
                 src={product.thumbnail}
                 alt={product.title}
                 className="w-full h-72 object-contain"
+              />
+            </div> */}
+
+            <div className="flex items-center justify-center">
+              <img
+                src="/images/products.png"
+                alt="Product image"
+                className="w-full h-72 object-contain rounded-lg"
               />
             </div>
 
@@ -74,9 +73,7 @@ export default async function ProductDetailsPage({ params }) {
                 {product.title}
               </h1>
 
-              <p className="text-gray-600 mt-4">
-                {product.description}
-              </p>
+              <p className="text-gray-600 mt-4">{product.description}</p>
 
               <p className="text-3xl font-bold text-blue-600 mt-6">
                 ${product.price}
@@ -96,7 +93,6 @@ export default async function ProductDetailsPage({ params }) {
                 </p>
               </div>
             </div>
-
           </div>
         </div>
       </div>
