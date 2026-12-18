@@ -1,6 +1,13 @@
 import Link from "next/link";
-
+import { auth } from "@/../auth";
+import { redirect } from "next/navigation";
 export default async function ProductDetailsPage({ params }) {
+
+  const session = await auth();
+
+  if (!session) {
+    redirect("/login");
+  }
   const { id } = await params;
 
   let product = null;
@@ -48,21 +55,21 @@ export default async function ProductDetailsPage({ params }) {
 
         <div className="bg-white rounded-xl shadow-md border border-gray-200 p-6 md:p-10 mt-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* <div className="flex items-center justify-center">
+            <div className="flex items-center justify-center">
               <img
                 src={product.thumbnail}
                 alt={product.title}
                 className="w-full h-72 object-contain"
               />
-            </div> */}
+            </div>
 
-            <div className="flex items-center justify-center">
+            {/* <div className="flex items-center justify-center">
               <img
                 src="/images/products.png"
                 alt="Product image"
                 className="w-full h-72 object-contain rounded-lg"
               />
-            </div>
+            </div> */}
 
             <div>
               <p className="text-sm text-blue-600 font-medium uppercase">

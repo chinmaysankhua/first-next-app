@@ -1,9 +1,14 @@
-
+import { auth } from "@/../auth";
+import { redirect } from "next/navigation";
 import Link from "next/link";
 
 export default async function ProductsPage() {
   let products = [];
+  const session = await auth();
 
+  if (!session) {
+    redirect("/login");
+  }
   try {
     const response = await fetch(
       "https://dummyjson.com/products",
