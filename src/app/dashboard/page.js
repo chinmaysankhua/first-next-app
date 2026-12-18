@@ -1,35 +1,43 @@
 
-import { cookies } from "next/headers";
+import { auth } from "@/auth";
 import { redirect } from "next/navigation";
-import { verifyToken } from "@/lib/auth";
 import LogoutButton from "./LogoutButton";
 
 export default async function DashboardPage() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("token")?.value;
+  const session = await auth();
 
-  if (!token) {
-    redirect("/login");
-  }
-
-  const user = await verifyToken(token);
-
-  if (!user) {
+  if (!session) {
     redirect("/login");
   }
 
   return (
     <main className="min-h-screen bg-gray-100 p-8">
-      <div className="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-md">
+      <div className="max-w-4xl mx-auto bg-white rounded-xl shadow-md p-8">
+
         <h1 className="text-3xl font-bold text-gray-900">
-          Welcome to Dashboard
+          Welcome to your Dashboard
         </h1>
 
-        <p className="mt-4 text-gray-600">
-          Logged in as: {user.username}
-        </p>
+        <div className="mt-6">
+          <p className="text-gray-600">
+            Name: {session.user?.name}
+          </p>
+
+          <p className="text-gray-600 mt-2">
+            Email: {session.user?.email}
+          </p>
+        </div>
+
+        {session.user?.image && (
+          <img
+            src={session.user.image}
+            alt="Profile"
+            className="w-20 h-20 rounded-full mt-6"
+          />
+        )}
 
         <LogoutButton />
+
       </div>
     </main>
   );

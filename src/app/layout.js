@@ -1,4 +1,4 @@
-
+import AuthSessionProvider from "./SessionProvider";
 import "./globals.css";
 import Link from "next/link";
 import Image from "next/image";
@@ -50,9 +50,11 @@ export default function RootLayout({ children }) {
         </header>
 
         {/* Page Content */}
-        <main className="flex-1">
-          {children}
-        </main>
+       <AuthSessionProvider>
+  <main className="flex-1">
+    {children}
+  </main>
+</AuthSessionProvider>
 
         {/* Footer */}
         <footer className="bg-gray-900 text-white px-6 py-5 text-center">
