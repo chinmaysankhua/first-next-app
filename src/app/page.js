@@ -1,3 +1,7 @@
+export const metadata = {
+  title: "This is Homepage",
+  description: "Welcome to Chinmay Store, your destination for quality products.",
+};
 
 export default function HomePage() {
   return (
