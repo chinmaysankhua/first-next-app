@@ -1,6 +1,27 @@
 import Link from "next/link";
 import { auth } from "@/../auth";
 import { redirect } from "next/navigation";
+
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+
+  const res = await fetch(`https://dummyjson.com/products/${id}`);
+
+  if (!res.ok) {
+    return {
+      title: "Product Not Found - Products Store",
+    };
+  }
+
+  const product = await res.json();
+
+  return {
+    title: `${product.title} - Products Store`,
+    description: product.description,
+  };
+}
+
+
 export default async function ProductDetailsPage({ params }) {
 
   const session = await auth();

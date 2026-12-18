@@ -1,7 +1,10 @@
 import { auth } from "@/../auth";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-
+export const metadata = {
+  title: "Products Store - Products List",
+  description: "Browse our collection of products.",
+};
 export default async function ProductsPage() {
   let products = [];
   const session = await auth();
